@@ -1,0 +1,171 @@
+.partidas-container {
+  min-height: 100vh;
+
+  padding: 120px 40px 50px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(57,255,20,.08),
+      transparent 30%
+    ),
+    #0a0a0a;
+}
+
+.partidas-container h1 {
+  color: #39ff14;
+
+  text-align: center;
+
+  margin-bottom: 30px;
+}
+
+.form-card {
+  max-width: 700px;
+
+  margin: 0 auto 50px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+
+  background: #111111;
+
+  border: 1px solid rgba(57,255,20,.2);
+
+  border-radius: 20px;
+
+  padding: 25px;
+}
+
+.form-card input,
+.form-card select {
+  padding: 14px;
+
+  background: #1a1a1a;
+
+  color: white;
+
+  border: 1px solid rgba(57,255,20,.2);
+
+  border-radius: 10px;
+
+  outline: none;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+  border-color: #39ff14;
+}
+
+.form-card button {
+  padding: 14px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #39ff14;
+
+  color: black;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.form-card button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 0 15px rgba(57,255,20,.3);
+}
+
+.partidas-container h2 {
+  color: white;
+
+  margin-bottom: 25px;
+}
+
+.partidas-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 20px;
+}
+
+.partida-card {
+  background: #111111;
+
+  border: 1px solid rgba(57,255,20,.2);
+
+  border-radius: 18px;
+
+  padding: 20px;
+
+  transition: .3s;
+}
+
+.partida-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 0 15px rgba(57,255,20,.15);
+}
+
+.partida-card h3 {
+  color: #39ff14;
+
+  margin-bottom: 15px;
+}
+
+.partida-card p {
+  color: #d0d0d0;
+
+  margin-bottom: 10px;
+}
+
+.partida-card strong {
+  color: #39ff14;
+}
+
+.delete-btn {
+  width: 100%;
+
+  margin-top: 15px;
+
+  padding: 10px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: crimson;
+
+  color: white;
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.delete-btn:hover {
+  opacity: .85;
+}
+
+.sem-partidas {
+  color: #bfbfbf;
+
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .partidas-container {
+    padding: 120px 20px 40px;
+  }
+}

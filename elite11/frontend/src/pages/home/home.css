@@ -1,0 +1,130 @@
+:root {
+  --bg: #050505;
+  --neon: #39ff14;
+  --purple: #8a2be2;
+  --text: #eaeaea;
+  --muted: #bdbdbd;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 80px;
+  gap: 50px;
+
+  background:
+    radial-gradient(circle at top right, rgba(138,43,226,.12), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(57,255,20,.08), transparent 40%),
+    var(--bg);
+}
+
+/* TEXT */
+.hero-text {
+  max-width: 600px;
+}
+
+.hero-text h1 {
+  font-size: 5rem;
+  color: var(--neon);
+
+  text-shadow:
+    0 0 12px rgba(57,255,20,.4),
+    0 0 25px rgba(138,43,226,.15);
+}
+
+.hero-text p {
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.7;
+
+  margin-bottom: 30px;
+}
+
+/* BUTTONS */
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+/* primary button (COMEÇAR) */
+.hero-buttons button {
+  background: var(--neon);
+  color: black;
+
+  border: none;
+  border-radius: 12px;
+
+  padding: 14px 28px;
+
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: .25s ease;
+
+  box-shadow: 0 0 10px rgba(57,255,20,.25);
+}
+
+.hero-buttons button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 15px rgba(57,255,20,.35),
+    0 0 30px rgba(138,43,226,.15);
+}
+
+/* secondary button */
+.secondary {
+  background: transparent !important;
+
+  border: 2px solid var(--purple);
+
+  color: var(--purple) !important;
+
+  box-shadow: none !important;
+}
+
+.secondary:hover {
+  background: rgba(138,43,226,.08) !important;
+}
+
+/* IMAGE */
+.hero-image img {
+  width: 500px;
+  max-width: 100%;
+
+  filter:
+    drop-shadow(0 0 25px rgba(57,255,20,.25))
+    drop-shadow(0 0 40px rgba(138,43,226,.15));
+
+  transition: .3s;
+}
+
+.hero-image img:hover {
+  transform: scale(1.03);
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+
+    padding: 40px 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 3.5rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-image img {
+    width: 350px;
+  }
+}

@@ -1,0 +1,53 @@
+.achievements-container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.achievements-container h1 {
+  text-align: center;
+  color: #39ff14;
+  margin-bottom: 30px;
+  text-shadow: 0 0 8px #39ff14;
+}
+
+.achievement {
+  padding: 20px;
+  margin-bottom: 20px;
+
+  border-radius: 12px;
+
+  border: 1px solid #222;
+  background-color: #0a0a0a;
+
+  transition: 0.25s ease;
+}
+
+.achievement h2 {
+  margin-bottom: 10px;
+  color: #eaeaea;
+}
+
+.achievement p {
+  margin-bottom: 8px;
+  color: #bdbdbd;
+}
+
+.achievement span {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #39ff14;
+}
+
+.unlocked {
+  border-color: #39ff14;
+  background-color: #050805;
+  box-shadow: 0 0 12px #39ff14;
+}
+
+.locked {
+  opacity: 0.5;
+  background-color: #070707;
+  border-color: #1a1a1a;
+}

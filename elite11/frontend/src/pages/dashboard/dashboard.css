@@ -1,0 +1,145 @@
+:root {
+  --bg: #050505;
+  --neon: #39ff14;
+  --purple: #8a2be2;
+  --text: #eaeaea;
+  --muted: #bdbdbd;
+}
+
+/* BASE */
+.dashboard {
+  min-height: 100vh;
+  padding: 110px 40px 60px;
+
+  background:
+    radial-gradient(circle at top right, rgba(138,43,226,.12), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(57,255,20,.08), transparent 45%),
+    var(--bg);
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  color: var(--neon);
+  font-size: 2.4rem;
+
+  text-shadow:
+    0 0 10px rgba(57,255,20,.25),
+    0 0 18px rgba(138,43,226,.15);
+}
+
+.header p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* GRID */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* CARD BASE */
+.card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 22px;
+  border-radius: 16px;
+
+  background: linear-gradient(145deg, #0b0b0b, #050505);
+
+  text-align: center;
+
+  transition: .25s ease;
+
+  border: 1px solid rgba(255,255,255,.06);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* ICON */
+.icon {
+  font-size: 2.3rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* TEXT */
+.card h2 {
+  color: var(--text);
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 2.1rem;
+  font-weight: bold;
+}
+
+/* 🎮 TONES (IDENTIDADE REAL) */
+
+/* neon = performance */
+.neon {
+  border-color: rgba(57,255,20,.25);
+}
+
+.neon p {
+  color: var(--neon);
+  text-shadow: 0 0 10px rgba(57,255,20,.2);
+}
+
+/* purple = elite */
+.purple {
+  border-color: rgba(138,43,226,.25);
+}
+
+.purple p {
+  color: var(--purple);
+  text-shadow: 0 0 10px rgba(138,43,226,.25);
+}
+
+/* muted = neutro */
+.muted p {
+  color: var(--muted);
+}
+
+/* highlight = sistema importante */
+.highlight {
+  border: 1px solid var(--neon);
+  box-shadow:
+    0 0 15px rgba(57,255,20,.2),
+    0 0 25px rgba(138,43,226,.12);
+}
+
+/* hover glow sutil */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(255,255,255,.03), transparent 60%);
+  opacity: 0;
+  transition: .3s;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 110px 20px 40px;
+  }
+
+  .header h1 {
+    font-size: 1.9rem;
+  }
+}
