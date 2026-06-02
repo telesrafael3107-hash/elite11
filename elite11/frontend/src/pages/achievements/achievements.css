@@ -51,3 +51,16 @@
   background-color: #070707;
   border-color: #1a1a1a;
 }
+.negative {
+  border-color: #8b5cf6;
+  background: #140b20;
+}
+
+.negative.unlocked {
+  border-color: #a855f7;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+}
+
+.negative span {
+  color: #c084fc;
+}

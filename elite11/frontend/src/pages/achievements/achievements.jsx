@@ -19,6 +19,21 @@ function Achievements() {
     (p) => p.resultado === "Vitória"
   ).length;
 
+  const totalDerrotas = partidas.filter(
+    (p) => p.resultado === "Derrota"
+  ).length;
+
+  const totalEmpates = partidas.filter(
+    (p) => p.resultado === "Empate"
+  ).length;
+
+  const partidasSemParticipacao = partidas.filter(
+    (p) => p.gols === 0 && p.assistencias === 0
+  ).length;
+
+  const participacoesEmGol =
+    totalGols + totalAssistencias;
+
   const conquistas = [
     {
       nome: "⚽ Primeiro Gol",
@@ -172,7 +187,108 @@ function Achievements() {
       descricao: "Jogue 1000 partidas.",
       desbloqueada: totalPartidas >= 1000,
       progresso: `${totalPartidas}/1000`
-    }
+    },
+    {
+    nome: "⚡ Raio",
+    descricao: "Marque 10 gols.",
+    desbloqueada: totalGols >= 10,
+    progresso: `${totalGols}/10`
+    },
+    {
+    nome: "🎩 Mágico",
+    descricao: "Faça 10 assistências.",
+    desbloqueada: totalAssistencias >= 10,
+    progresso: `${totalAssistencias}/10`
+    },
+    {
+    nome: "🚀 Decolando",
+    descricao: "Jogue 25 partidas.",
+    desbloqueada: totalPartidas >= 25,
+    progresso: `${totalPartidas}/25`
+    },
+    {
+    nome: "🦁 Protagonista",
+    descricao: "Participe de 200 gols.",
+    desbloqueada: participacoesEmGol >= 200,
+    progresso: `${participacoesEmGol}/200`
+    },
+    {
+    nome: "☄️ Fenômeno",
+    descricao: "Participe de 500 gols.",
+    desbloqueada: participacoesEmGol >= 500,
+    progresso: `${participacoesEmGol}/500`
+    },
+    {
+    nome: "💀 Primeira Dor",
+    descricao: "Perca sua primeira partida.",
+    desbloqueada: totalDerrotas >= 1,
+    progresso: `${totalDerrotas}/1`,
+    negativa: true
+    },
+    {
+    nome: "🥀 Especialista em Sofrer",
+    descricao: "Acumule 10 derrotas.",
+    desbloqueada: totalDerrotas >= 10,
+    progresso: `${totalDerrotas}/10`,
+    negativa: true
+    },
+    {
+    nome: "🪦 Colecionador de Derrotas",
+    descricao: "Acumule 50 derrotas.",
+    desbloqueada: totalDerrotas >= 50,
+    progresso: `${totalDerrotas}/50`,
+    negativa: true
+    },
+    {
+    nome: "🤡 Rei do Quase",
+    descricao: "Acumule 100 derrotas.",
+    desbloqueada: totalDerrotas >= 100,
+    progresso: `${totalDerrotas}/100`,
+    negativa: true
+    },
+    {
+    nome: "😴 Sumido",
+    descricao: "Termine uma partida sem gols e sem assistências.",
+    desbloqueada: partidas.some(
+      (p) => p.gols === 0 && p.assistencias === 0
+    ),
+    progresso: "-",
+    negativa: true
+    },
+    {
+    nome: "👻 Invisível",
+    descricao: "Passe 10 partidas sem participar de gols.",
+    desbloqueada: partidasSemParticipacao >= 10,
+    progresso: `${partidasSemParticipacao}/10`,
+    negativa: true
+    },
+    {
+    nome: "🥶 Pé Gelado",
+    descricao: "Passe 25 partidas sem participar de gols.",
+    desbloqueada: partidasSemParticipacao >= 25,
+    progresso: `${partidasSemParticipacao}/25`,
+    negativa: true
+    },
+    {
+    nome: "🤝 Rei do Empate",
+    descricao: "Empate 10 partidas.",
+    desbloqueada: totalEmpates >= 10,
+    progresso: `${totalEmpates}/10`,
+    negativa: true
+    },
+    {
+    nome: "🛌 Funcionário do Mês",
+    descricao: "Empate 25 partidas.",
+    desbloqueada: totalEmpates >= 25,
+    progresso: `${totalEmpates}/25`,
+    negativa: true
+    },
+    {
+    nome: "🐐 GOAT",
+    descricao: "Marque 1500 gols.",
+    desbloqueada: totalGols >= 1500,
+    progresso: `${totalGols}/1500`
+  }
   ];
 
   return (
@@ -183,8 +299,8 @@ function Achievements() {
         <div
           key={index}
           className={`achievement ${
-            c.desbloqueada ? "unlocked" : "locked"
-          }`}
+          c.desbloqueada ? "unlocked" : "locked"
+        } ${c.negativa ? "negative" : ""}`}
         >
           <h2>{c.nome}</h2>
           <p>{c.descricao}</p>
